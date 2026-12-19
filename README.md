@@ -8,11 +8,11 @@ Inga drivrutiner behövs på klienterna.
 iPhone / Mac / Windows / Android / Linux
         │  IPP + AirPrint (utskrift)      eSCL / AirScan (skanning)
         ▼                                  ▼
-  ┌──────────────── Linux-server (VM eller fysisk) ────────────────┐
+  ┌────────────────────────── Linux-server ──────────────────────────┐
   │  CUPS + Samsungs PS-PPD   AirSane (port 8090)   scanservjs (8080) │
   │            └──────────── SANE xerox_mfp ─────────────┘            │
   └─────────────────────────────┬────────────────────────────────────┘
-                                │ USB (t.ex. vidarekopplad från Proxmox)
+                                │ USB
                         Samsung Xpress C480W
 ```
 
@@ -24,7 +24,6 @@ Skrivarens eget WiFi visade sig vara opålitligt. Servern tar emot jobben, köar
 |---|---|---|
 | Ubuntu / Debian | [docs/ubuntu.md](docs/ubuntu.md) | Testat på Ubuntu 26.04.1 LTS |
 | Fedora / RHEL-familjen | [docs/fedora.md](docs/fedora.md) | Samma uppsättning anpassad för dnf/firewalld, inte testad på riktig hårdvara |
-| Proxmox (USB till VM) | [docs/proxmox.md](docs/proxmox.md) | Testat på Proxmox VE 9 |
 | Klienter | [docs/klienter.md](docs/klienter.md) | |
 | Felsökning | [docs/felsokning.md](docs/felsokning.md) | |
 
@@ -40,7 +39,6 @@ Skrivarens eget WiFi visade sig vara opålitligt. Servern tar emot jobben, köar
    och scanservjs konfigureras så att bara glaset visas.
 4. **Stäng av backendarna `airscan` och `escl` på servern.** Annars ser servern sin egen AirSane via nätverket, och skannern dyker upp två gånger.
 5. **På Linux-klienter: använd backenden `airscan`, inte `escl`.**
-6. **Stäng av `usblp` på Proxmox-värden** så att den inte tar USB-skrivaren som ska till en VM.
 
 ## Innehåll
 
@@ -49,7 +47,6 @@ config/cups/          tillägg till cupsd.conf
 config/airsane/       ignore.conf och miljövariabel för ADF-patchen
 config/scanservjs/    config.local.js (döljer ADF)
 config/udev/          udev-regler (cache för scanservjs, USB-behörighet på Fedora)
-config/proxmox/       blacklist för usblp på värden
 patches/              patch för AirSane (GPL-3.0, se LICENSE)
 scripts/              sortera PPD:ns pappersformat med A4 först
 ```

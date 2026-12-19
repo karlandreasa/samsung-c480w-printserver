@@ -1,6 +1,6 @@
 # Installation på Ubuntu / Debian
 
-Testat på Ubuntu Server 26.04.1 LTS i en Proxmox-VM, med skrivaren vidarekopplad via USB ([proxmox.md](proxmox.md)).
+Testat på Ubuntu Server 26.04.1 LTS med skrivaren ansluten via USB.
 Alla kommandon körs som root (`sudo -i`).
 
 Byt ut `<SERVER-IP>` mot serverns adress. Ge servern en fast IP-adress eller en DHCP-reservation.
