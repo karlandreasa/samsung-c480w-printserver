@@ -1,0 +1,4 @@
+# Samsung C480W (04e8:347e): clear the scanservjs device cache whenever the
+# printer is connected (or at boot), so a new USB bus address is picked up.
+# Install to: /etc/udev/rules.d/99-scanservjs-c480w.rules
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="04e8", ATTR{idProduct}=="347e", RUN+="/bin/rm -f /var/lib/scanservjs/devices.json"

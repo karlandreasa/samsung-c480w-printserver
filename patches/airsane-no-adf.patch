@@ -1,0 +1,23 @@
+diff --git a/server/scanner.cpp b/server/scanner.cpp
+index df325d7..21c0a18 100644
+--- a/server/scanner.cpp
++++ b/server/scanner.cpp
+@@ -16,6 +16,7 @@ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+ 
++#include <cstdlib>
+ #include "scanner.h"
+ 
+ #include <sane/saneopts.h>
+@@ -90,6 +91,10 @@ findFlatbedName(const std::vector<std::string>& names)
+ std::string
+ findAdfSimplexName(const std::vector<std::string>& names)
+ {
++  // Hide the ADF when AIRSANE_NO_ADF is set (e.g. Samsung C480W has no ADF,
++  // but the SANE xerox_mfp backend still offers one).
++  if (std::getenv("AIRSANE_NO_ADF"))
++    return "";
+   auto i = std::find(names.begin(), names.end(), "Automatic Document Feeder");
+   if (i == names.end())
+     i = std::find(names.begin(), names.end(), "ADF Simplex");

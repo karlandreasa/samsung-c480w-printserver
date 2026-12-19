@@ -1,0 +1,2 @@
+# Fedora: give group lp access to the scanner (see docs/fedora.md)
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="04e8", ATTR{idProduct}=="347e", MODE="0664", GROUP="lp"
